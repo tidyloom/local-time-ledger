@@ -2,7 +2,10 @@ import * as assert from 'node:assert/strict';
 import {
   buildVerifyRequest,
   GUMROAD_PRODUCT_ID,
+  GUMROAD_PRODUCT_PAGE,
+  GUMROAD_PRODUCT_URL,
   GUMROAD_VERIFY_URL,
+  gumroadUrl,
   MAX_MACHINES,
   parseVerifyResponse,
   type VerifyRequest,
@@ -125,5 +128,25 @@ describe('gumroad license helpers', () => {
     assert.equal(!notJson.valid && notJson.reason, 'bad-response');
     const down = parseVerifyResponse(503, null, req('activation'), NOW);
     assert.equal(!down.valid && down.reason, 'unavailable');
+  });
+});
+
+describe('Gumroad product link tags', () => {
+  it('tags the in-app URL as app, and other surfaces by name, never with user data', () => {
+    assert.equal(GUMROAD_PRODUCT_PAGE, 'https://tidyloomdev.gumroad.com/l/hsflch');
+    assert.equal(
+      GUMROAD_PRODUCT_URL,
+      'https://tidyloomdev.gumroad.com/l/hsflch?utm_source=app&utm_medium=own&utm_campaign=local-time-ledger',
+    );
+    assert.equal(
+      gumroadUrl('readme'),
+      'https://tidyloomdev.gumroad.com/l/hsflch?utm_source=readme&utm_medium=own&utm_campaign=local-time-ledger',
+    );
+    const parsed = new URL(gumroadUrl('app'));
+    assert.equal(parsed.origin + parsed.pathname, 'https://tidyloomdev.gumroad.com/l/hsflch');
+    assert.equal(parsed.searchParams.get('utm_source'), 'app');
+    assert.equal(parsed.searchParams.get('utm_medium'), 'own');
+    assert.equal(parsed.searchParams.get('utm_campaign'), 'local-time-ledger');
+    assert.equal([...parsed.searchParams.keys()].join(','), 'utm_source,utm_medium,utm_campaign');
   });
 });

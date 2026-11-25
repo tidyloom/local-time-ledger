@@ -182,7 +182,13 @@ function periodSection(p: PeriodSummary): string[] {
   return [...lines, ...table('Project', p.byProject), ...table('Language', p.byLanguage)];
 }
 
-export function renderMarkdown(summary: Summary, generatedAt: number, dataFolder: string, edition = 'Free edition'): string {
+export function renderMarkdown(
+  summary: Summary,
+  generatedAt: number,
+  dataFolder: string,
+  edition = 'Free edition',
+  proLink?: string,
+): string {
   const lines = [
     '# Local Time Ledger report',
     '',
@@ -198,5 +204,8 @@ export function renderMarkdown(summary: Summary, generatedAt: number, dataFolder
     }
   }
   lines.push('', `Your data is plain JSON Lines in ${dataFolder} and never leaves this machine.`, '');
+  if (proLink) {
+    lines.push(`[What Pro adds](${proLink})`, '');
+  }
   return lines.join('\n');
 }

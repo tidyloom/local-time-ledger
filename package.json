@@ -1,8 +1,8 @@
 {
   "name": "local-time-ledger",
-  "displayName": "Local Time Ledger",
-  "description": "Automatic, private coding time tracking per project. All data stays in a plain JSON Lines file on your machine. No account, no telemetry. Optional Pro adds all time history and timesheet export.",
-  "version": "0.4.0",
+  "displayName": "Local Time Ledger: Private Coding Time Tracker",
+  "description": "Automatic, private coding time tracking per project. All data stays in a plain JSON Lines file on your machine. No account, no telemetry. Optional Pro adds all time history and billable timesheets with clients and rates.",
+  "version": "0.4.1",
   "publisher": "tidyloom",
   "author": {
     "name": "Tidyloom"
@@ -26,7 +26,12 @@
     "privacy",
     "productivity",
     "coding time",
-    "timesheet"
+    "timesheet",
+    "billable hours",
+    "freelance",
+    "invoice",
+    "work log",
+    "time report"
   ],
   "activationEvents": [
     "onStartupFinished"
@@ -142,16 +147,29 @@
           "additionalProperties": {
             "type": "object",
             "properties": {
-              "client": { "type": "string" },
-              "hourlyRate": { "type": "number", "minimum": 0 },
-              "currency": { "type": "string" }
+              "client": {
+                "type": "string"
+              },
+              "hourlyRate": {
+                "type": "number",
+                "minimum": 0
+              },
+              "currency": {
+                "type": "string"
+              }
             },
-            "required": ["hourlyRate"]
+            "required": [
+              "hourlyRate"
+            ]
           }
         },
         "localTimeLedger.billableDefault": {
           "type": "string",
-          "enum": ["withClient", "always", "never"],
+          "enum": [
+            "withClient",
+            "always",
+            "never"
+          ],
           "enumDescriptions": [
             "Untagged sessions are billable when they have a client label or their project is listed in Clients.",
             "Untagged sessions are billable.",

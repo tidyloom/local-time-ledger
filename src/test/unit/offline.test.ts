@@ -41,7 +41,13 @@ describe('offline guarantee', () => {
   it('contains no other URLs than the verify endpoint, the product page and the repository', function () {
     const urls = code(this).match(/https?:\/\/[^\s"'`)]+/g) ?? [];
     for (const url of urls) {
-      assert.ok(url === VERIFY || url === PRODUCT_PAGE || url.startsWith('https://github.com/tidyloom'), `unexpected URL ${url}`);
+      assert.ok(
+        url === VERIFY ||
+          url === PRODUCT_PAGE ||
+          url.startsWith(`${PRODUCT_PAGE}?`) ||
+          url.startsWith('https://github.com/tidyloom'),
+        `unexpected URL ${url}`,
+      );
     }
   });
 });

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.1 (unreleased)
+
+- Open VSX display name is now "Local Time Ledger: Private Coding Time Tracker". The extension id and slug stay `tidyloom.local-time-ledger`. The category stays Other, which is still the only accurate listed VS Code category for a time tracker.
+- Keywords add "billable hours", "freelance", "invoice", "work log" and "time report". The short description now says Pro adds billable timesheets with clients and rates.
+- "What Pro adds" links in the report, in About Pro and in this README open the Gumroad page with a tag that names where the link sits (app or readme) and nothing about the user. The link in the report is only followed if you click it. There are no status-bar ads, notifications or prompts after N uses.
+
+
 ## 0.4.0 (2026-11-16)
 
 - Pro: manual session editor. `Edit Sessions (Pro)` lets you pick a day and a session, then correct its start or end, edit a note and a client label, split it in two, merge it with the previous or next session of the same project, or delete it. Times that end before they start, sessions under one minute, sessions in the future and overlaps with another session of the same project are refused with a message.

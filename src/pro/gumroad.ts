@@ -22,8 +22,23 @@ export const GUMROAD_VERIFY_URL = 'https://api.gumroad.com/v2/licenses/verify';
  */
 export const GUMROAD_PRODUCT_ID = '6ygdMSSV3yuxuAeozXFVmQ==';
 
-/** The Gumroad product page, opened in the browser only when the user asks for it. */
-export const GUMROAD_PRODUCT_URL = 'https://tidyloomdev.gumroad.com/l/hsflch';
+/** Bare Gumroad product page, with no tags. */
+export const GUMROAD_PRODUCT_PAGE = 'https://tidyloomdev.gumroad.com/l/hsflch';
+
+/** Where a "What Pro adds" link sits. The tag names the surface, never the user. */
+export type GumroadSurface = 'app' | 'readme' | 'listing' | 'site' | 'lead' | 'sibling' | 'guide';
+
+/** Product page URL with utm_source, utm_medium=own and utm_campaign=local-time-ledger. */
+export function gumroadUrl(source: GumroadSurface): string {
+  const u = new URL(GUMROAD_PRODUCT_PAGE);
+  u.searchParams.set('utm_source', source);
+  u.searchParams.set('utm_medium', 'own');
+  u.searchParams.set('utm_campaign', 'local-time-ledger');
+  return u.toString();
+}
+
+/** The in-app product page, opened in the browser only when the user clicks it. */
+export const GUMROAD_PRODUCT_URL = gumroadUrl('app');
 
 /** One purchase may be activated on at most this many machines. */
 export const MAX_MACHINES = 3;

@@ -5,7 +5,7 @@ import type { Segment } from './core/segment';
 import { LedgerStore } from './core/store';
 import { formatDuration, MINUTE, startOfNextDay } from './core/time';
 import { Tracker, type ActivityContext } from './core/tracker';
-import { GUMROAD_PRODUCT_ID } from './pro/gumroad';
+import { GUMROAD_PRODUCT_ID, GUMROAD_PRODUCT_URL } from './pro/gumroad';
 import type { LicenseProvider } from './pro/license';
 import { StoredLicenseProvider } from './pro/storedLicense';
 import { registerProCommands, LICENSE_STATE_KEY } from './proCommands';
@@ -170,7 +170,7 @@ export function activate(context: vscode.ExtensionContext): LocalTimeLedgerApi {
       const s = await currentSummary();
       const doc = await vscode.workspace.openTextDocument({
         language: 'markdown',
-        content: renderMarkdown(s, Date.now(), store.dir, license.current().label),
+        content: renderMarkdown(s, Date.now(), store.dir, license.current().label, GUMROAD_PRODUCT_URL),
       });
       await vscode.window.showTextDocument(doc, { preview: false });
     }),

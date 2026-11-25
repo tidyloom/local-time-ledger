@@ -108,3 +108,14 @@ describe('reports', () => {
     assert.equal(s.history.total, 20_000 * 30 * MINUTE);
   });
 });
+
+describe('What Pro adds link in the report', () => {
+  it('adds the link only when a URL is given, and does not change the report without one', () => {
+    const now = new Date(2026, 0, 7, 12).getTime();
+    const plain = renderMarkdown(summarize([], now), now, '/tmp/example-ledger');
+    assert.equal(plain.includes('What Pro adds'), false);
+    const url = 'https://tidyloomdev.gumroad.com/l/hsflch?utm_source=app&utm_medium=own&utm_campaign=local-time-ledger';
+    const withLink = renderMarkdown(summarize([], now), now, '/tmp/example-ledger', 'Free edition', url);
+    assert.match(withLink, /\[What Pro adds\]\(https:\/\/tidyloomdev\.gumroad\.com\/l\/hsflch\?utm_source=app&utm_medium=own&utm_campaign=local-time-ledger\)/);
+  });
+});
