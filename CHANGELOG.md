@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.1 (unreleased)
+## 0.4.1 (2026-11-25)
 
 - Open VSX display name is now "Local Time Ledger: Private Coding Time Tracker". The extension id and slug stay `tidyloom.local-time-ledger`. The category stays Other, which is still the only accurate listed VS Code category for a time tracker.
 - Keywords add "billable hours", "freelance", "invoice", "work log" and "time report". The short description now says Pro adds billable timesheets with clients and rates.
